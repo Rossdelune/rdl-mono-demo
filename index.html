@@ -569,7 +569,7 @@ select.status-badge{border:none;cursor:pointer;appearance:none;-webkit-appearanc
     <button type="button" class="btn-access btn-worker" onclick="openLogin('worker')">✦ &nbsp;Acceso Colaborador</button>
   </div>
 </div>
-<p class="footer-tag">Ross de Lune · Novias y Quinceañeras · monolito demo v70.2 modal imprimir contrato larguisimo</p>
+<p class="footer-tag">Ross de Lune · Novias y Quinceañeras · monolito demo v71_0 fix solo guarda no imprime cotizador</p>
 
 <!-- ══ LOGIN ══ -->
 <div class="overlay" id="ov-login">
@@ -1760,7 +1760,7 @@ select.status-badge{border:none;cursor:pointer;appearance:none;-webkit-appearanc
       </div>
 
       <div class="actions-row">
-        <button class="btn-save" id="btn-guardar-cotizacion" onclick="guardarCotizacion()">💾 Guardar cotización</button>
+        <button class="btn-save" id="btn-guardar-cotizacion" onclick="guardarCotizacion()">🖨️ Imprimir y guardar</button>
         <div class="msg-err" id="cotizacion-msg"></div>
       </div>
     </div>
@@ -5997,7 +5997,7 @@ function resetFormCotizacion(){
   const origen=document.getElementById("cq-origen"); if(origen) origen.value="";
   const msg=document.getElementById("cotizacion-msg"); if(msg) msg.textContent="";
   const titulo=document.querySelector("#sec-nueva-cotizacion .sec-title"); if(titulo) titulo.textContent="Nueva cotización";
-  const btn=document.getElementById("btn-guardar-cotizacion"); if(btn) btn.innerHTML="💾 Guardar cotización";
+  const btn=document.getElementById("btn-guardar-cotizacion"); if(btn) btn.innerHTML="🖨️ Imprimir y guardar";
   cqSelPkg("xv");
   cqCalcTotal();
 }
@@ -6058,11 +6058,12 @@ async function guardarCotizacion(){
     }
     resetFormCotizacion();
     goSec("cotizaciones-calendario");
+    cqImprimirCotizacion(cot.id);
   }catch(e){
     console.error(e);
     msg.textContent = "Error al guardar la cotización.";
   }finally{
-    btn.disabled = false; btn.innerHTML = editando ? "💾 Guardar cambios" : "💾 Guardar cotización";
+    btn.disabled = false; btn.innerHTML = editando ? "🖨️ Imprimir y guardar cambios" : "🖨️ Imprimir y guardar";
   }
 }
 
@@ -6422,7 +6423,7 @@ function cqEditarCotizacion(id){
   cqCalcTotal();
   window._cqEditandoId = id; // se activa DESPUÉS de goSec, que ya reseteó
   const titulo=document.querySelector("#sec-nueva-cotizacion .sec-title"); if(titulo) titulo.textContent="Editar cotización "+cot.folio;
-  const btn=document.getElementById("btn-guardar-cotizacion"); if(btn) btn.innerHTML="💾 Guardar cambios";
+  const btn=document.getElementById("btn-guardar-cotizacion"); if(btn) btn.innerHTML="🖨️ Imprimir y guardar cambios";
 }
 
 // ══ PERMISOS ══
@@ -7704,7 +7705,7 @@ function editarArticulo(artId){
   const titulo=document.getElementById("inv-nuevo-title");
   if(titulo) titulo.textContent="Editar artículo";
   const btn=document.getElementById("btn-guardar-articulo");
-  if(btn) btn.textContent="💾 Guardar cambios";
+  if(btn) btn.textContent="🖨️ Imprimir y guardar cambios";
 }
 
 async function guardarArticuloInv(){
